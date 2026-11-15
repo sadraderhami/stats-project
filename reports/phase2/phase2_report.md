@@ -155,3 +155,42 @@ $$\widehat{\mathrm{Cov}}(X, Y) = \frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar x)(y_i-\ba
 **Direction.** The covariance is positive: participants whose left hemisphere is relatively thicker tend to name slightly more animals, about 1.2 more on average in the simple split above. The size of the covariance depends on the units of both variables ($Y$ is unitless and varies by only a few percent), so it cannot be judged on its own. The scatter shows the relationship is weak: the cloud is wide with no clear trend, and the few extreme negative $AI$ values have mostly average fluency (about 14 to 36 animals). Standardizing (correlation) and formal inference are left to Phase 4.
 
 **No causal claim.** This is an association in observational data. $AI$ compares hemispheres and does not say which one is thicker or thinner in absolute terms, and age and education, which affect both thickness and fluency, are not yet accounted for.
+
+## 8. Bayes' Theorem (Task 9)
+
+We update the probability of dementia $A$ after observing low fluency $D$, using empirical frequencies among the 1219 participants with a valid `ANIMALS` score:
+
+$$P(A \mid D) = \frac{P(D \mid A)\,P(A)}{P(D \mid A)\,P(A) + P(D \mid A^c)\,P(A^c)} = \frac{0.6825 \times 0.1034}{0.6825 \times 0.1034 + 0.1162 \times 0.8966} = 0.404$$
+
+| Quantity | Value |
+|---|---|
+| Prior $\hat P(A)$ | 0.103 |
+| $\hat P(D \mid A)$ | 0.683 |
+| $\hat P(D \mid A^c)$ | 0.116 |
+| Posterior $P(A \mid D)$ by Bayes | 0.404 |
+| $P(A \mid D)$ counted directly (86 of 213) | 0.404 |
+
+Learning that a participant has low fluency raises the probability of dementia from 0.103 to 0.404, about fourfold, because $D$ is about 5.9 times more common in dementia than outside it. The two computations agree.
+
+**Sensitivity to the prior.**
+
+| Prior $P(A)$ | Posterior $P(A \mid D)$ |
+|---|---|
+| 0.010 | 0.056 |
+| 0.050 | 0.236 |
+| 0.103 (this sample) | 0.404 |
+| 0.200 | 0.595 |
+
+**Cautions.** Low fluency is not specific to dementia: about 60% of low-fluency participants do not have it, because $A^c$ includes MCI, where low fluency is also common (0.296, Section 3). The prior reflects NACC, a research-center sample with more dementia than the general population, so 0.404 describes this sample and is not the chance of dementia in the general older-adult population.
+
+## 9. Repeated Visits: One Observation per Participant (C.5)
+
+Every probability, mean, variance and covariance in this report assumes each row is an independent observation. The data structure was checked directly:
+
+| | Rows | Unique `NACCID` | Max rows per participant |
+|---|---|---|---|
+| UDS file | 1237 | 1237 | 1 |
+| MRI file | 1237 | 1237 | 1 |
+| Analysis data (after Phase 1 cleaning) | 1230 | 1230 | 1 |
+
+**Rule.** Each participant has exactly one row, so the data are cross-sectional: one UDS visit and one MRI measurement per person, already linked in the same row. No participant appears more than once, before or after the merge and cleaning, so no index-visit selection rule is needed and repeated measurements do not violate independence between rows. Had there been several visits, one visit per person (for example the one closest in time to the MRI) would have been kept before computing any probability. Independence across *people* remains an assumption, since participants come from the same research centers.
