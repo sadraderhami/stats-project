@@ -96,3 +96,20 @@ $A$ and $B$ are independent if $P(A \cap B) = P(A)\,P(B)$, or equivalently $P(B 
 | $A^c$: no dementia | 555 | 544 | 564.7 | 534.3 |
 
 The observed joint probability is about 14% higher than independence predicts: about 10 more participants than expected have both dementia and right-thicker asymmetry. The data are therefore not exactly consistent with independence; $A$ and $B$ show a mild positive association. The departure is small, and exact equality is never expected in a finite sample even for truly independent events, so whether this gap exceeds chance variation is left to the formal test in Phase 3. By contrast, low fluency and diagnosis (Section 3) are clearly dependent, with $\hat P(D \mid \text{group})$ ranging from 0.063 to 0.683.
+
+## 5. Discrete Distribution and the Binomial Model (Task 5)
+
+A count is $\text{Binomial}(n, p)$ if it is the number of successes in a fixed number $n$ of independent success/failure trials that all share the same success probability $p$.
+
+**Event and design.** The event is $D$ (low fluency, $X < 15$). The 1219 participants with a valid `ANIMALS` score were shuffled (fixed random seed) into $k = 23$ equal-size subsamples of $n = 53$ participants, and the number of $D$ cases was counted in each.
+
+![Low-fluency cases per subsample vs. binomial](../../figures/phase2/binomial_fit.png)
+
+| Quantity | Observed (23 subsamples) | Binomial, $\hat p = 0.1747$ |
+|---|---|---|
+| Mean | 9.26 | $n\hat p = 9.26$ |
+| Variance | 8.57 | $n\hat p(1-\hat p) = 7.64$ |
+
+The observed mean equals $n\hat p$ automatically, because $\hat p$ comes from the same data, so it is not evidence for the model. The informative quantity is the variance: 8.57 versus 7.64 (ratio about 1.12), which with only 23 subsamples is consistent with a binomial shape.
+
+**Why it works here, and where it would not.** Random shuffling makes each subsample a simple random sample from this file. Drawing without replacement from a finite group gives a hypergeometric count, whose variance is smaller by $(N-n)/(N-1) \approx 0.96$; the binomial approximates it well because $n = 53$ is small relative to $N = 1219$. The assumptions hold for random draws from this file, not for the research-center population: participants are clinic-referred volunteers, and a single $p$ hides that $P(D)$ ranges from 0.06 (normal) to 0.68 (dementia). If subsamples had different diagnostic mixes, the "same $p$ for every trial" assumption would fail and counts would be more spread out than a binomial predicts.

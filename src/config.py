@@ -18,3 +18,6 @@ DEMENTIA_CODE = 4
 
 # Low semantic fluency: ANIMALS below this count
 ANIMALS_CUTOFF = 15
+
+# Reproducible random splits / simulations
+RANDOM_SEED = 42
