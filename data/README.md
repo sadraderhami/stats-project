@@ -20,4 +20,4 @@ course TA team. Not publicly downloadable; raw files are not in this repo.
 ## How to reproduce
 1. Get the files from the TA team.
 2. Place them in this `data/` folder.
-3. Run `notebooks/phase1.ipynb` top to bottom.
+3. Run `notebooks/phase1.ipynb`, then `notebooks/phase2.ipynb`, top to bottom.

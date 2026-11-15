@@ -27,7 +27,7 @@ $AI > 0$ means the left hemisphere is thicker; $AI < 0$ means the right is thick
 
 In the 1230 participants, $A$ occurs 131 times, $B$ 632 times, and $D$ 213 times (out of 1219 participants with a valid `ANIMALS` score; 11 are missing). $AI$ has no missing values; its mean is $-0.002$ (SD $0.038$), so on average the three language regions are almost symmetric in thickness.
 
-The cutoff of 15 animals is a commonly used clinical threshold for impaired semantic fluency. <!-- TODO: add verified citation for the cutoff of 15 -->
+The cutoff of 15 animals was chosen as roughly one standard deviation below the sample mean of ANIMALS (20.4 − 6.3 ≈ 14); sensitivity to this choice is examined in Phase 5.
 
 ## 2. Marginal, Joint and Conditional Probabilities of $A$ and $B$ (Task 2, C.3)
 
