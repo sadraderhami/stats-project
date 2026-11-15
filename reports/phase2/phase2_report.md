@@ -79,3 +79,20 @@ Compared with the overall $\hat P(A) = 0.107$, dementia is most frequent in the 
 | Dementia | 126 | 0.683 |
 
 $\hat P(D)$ rises more than tenfold from normal to dementia, so low fluency depends strongly on diagnosis in this sample. Both results are descriptive. Fluency tests are part of how impairment is judged clinically, so part of this dependence is built in.
+
+## 4. Independence of $A$ and $B$ (Task 4)
+
+$A$ and $B$ are independent if $P(A \cap B) = P(A)\,P(B)$, or equivalently $P(B \mid A) = P(B)$.
+
+| Quantity | Value |
+|---|---|
+| $\hat P(A \cap B)$ (observed) | 0.0626 |
+| $\hat P(A)\,\hat P(B)$ (expected under independence) | 0.0547 |
+| Ratio | 1.14 |
+
+| | Observed: $B$ | Observed: $B^c$ | Expected: $B$ | Expected: $B^c$ |
+|---|---|---|---|---|
+| $A$: dementia | 77 | 54 | 67.3 | 63.7 |
+| $A^c$: no dementia | 555 | 544 | 564.7 | 534.3 |
+
+The observed joint probability is about 14% higher than independence predicts: about 10 more participants than expected have both dementia and right-thicker asymmetry. The data are therefore not exactly consistent with independence; $A$ and $B$ show a mild positive association. The departure is small, and exact equality is never expected in a finite sample even for truly independent events, so whether this gap exceeds chance variation is left to the formal test in Phase 3. By contrast, low fluency and diagnosis (Section 3) are clearly dependent, with $\hat P(D \mid \text{group})$ ranging from 0.063 to 0.683.
