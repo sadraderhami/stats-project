@@ -113,3 +113,45 @@ A count is $\text{Binomial}(n, p)$ if it is the number of successes in a fixed n
 The observed mean equals $n\hat p$ automatically, because $\hat p$ comes from the same data, so it is not evidence for the model. The informative quantity is the variance: 8.57 versus 7.64 (ratio about 1.12), which with only 23 subsamples is consistent with a binomial shape.
 
 **Why it works here, and where it would not.** Random shuffling makes each subsample a simple random sample from this file. Drawing without replacement from a finite group gives a hypergeometric count, whose variance is smaller by $(N-n)/(N-1) \approx 0.96$; the binomial approximates it well because $n = 53$ is small relative to $N = 1219$. The assumptions hold for random draws from this file, not for the research-center population: participants are clinic-referred volunteers, and a single $p$ hides that $P(D)$ ranges from 0.06 (normal) to 0.68 (dementia). If subsamples had different diagnostic mixes, the "same $p$ for every trial" assumption would fail and counts would be more spread out than a binomial predicts.
+
+## 6. Distribution, Expectation and Variance of $X$ and $Y$ (Tasks 6, 7, C.2)
+
+$X$ = `ANIMALS` is a discrete random variable (a count); $Y = AI$ is continuous. $E[\cdot]$ and $\mathrm{Var}(\cdot)$ are estimated by the sample mean and variance. Outliers are values beyond $1.5 \times \text{IQR}$ from the quartiles.
+
+| | $X$ = ANIMALS | $Y = AI$ |
+|---|---|---|
+| $n$ | 1219 | 1230 |
+| Mean | 20.37 | −0.002 |
+| Variance | 40.31 | 0.0014 |
+| SD | 6.35 | 0.038 |
+| Min / Max | 1 / 43 | −0.451 / 0.258 |
+| Skewness | 0.06 | −3.26 |
+| Excess kurtosis | 0.16 | 37.45 |
+| Outliers (1.5 IQR) | 15 | 31 |
+
+![Histograms and normal QQ plots of ANIMALS and AI](../../figures/phase2/distributions.png)
+
+**Meaning in context.** A typical participant names about 20 animals in 60 s ($E[X] \approx 20.4$), and most are within about 6 of that (SD 6.35). On average the two hemispheres are equally thick ($E[Y] \approx -0.002$), and a typical participant differs by a few percent in either direction (SD 0.038).
+
+**Normal approximation.**
+- **ANIMALS:** roughly reasonable. Skewness and excess kurtosis are near 0 and the QQ points lie almost on the line; the highest values (above 38) sit slightly above it. Because $X$ is a discrete count, the normal curve is an approximation.
+- **AI:** reasonable only for the central part. The QQ plot is straight between about −2 and 2 theoretical SDs, but there is a heavy left tail (skewness −3.3, excess kurtosis 37, lowest value −0.45, i.e. right hemisphere about 45% thicker). The normal curve is visibly too wide in the center and misses these extreme values, so it is not appropriate for the tails, and the mean and SD of $AI$ are pulled by a few extreme participants.
+
+No formal normality test is used: with $n \approx 1200$ it would reject for tiny departures, so the plots are more informative. The extreme $AI$ values are kept; whether they reflect severe asymmetric atrophy or MRI processing error is not checked here.
+
+## 7. Two Random Variables: Scatter Plot and Covariance (Task 8, C.4)
+
+$X$ = `ANIMALS` (cognitive, UDS) and $Y = AI$ (imaging, MRI), for the 1219 participants with both values. The sample covariance is
+
+$$\widehat{\mathrm{Cov}}(X, Y) = \frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar x)(y_i-\bar y) \approx 0.0101$$
+
+![ANIMALS vs asymmetry index](../../figures/phase2/scatter_animals_ai.png)
+
+| Group | $n$ | Mean ANIMALS |
+|---|---|---|
+| $AI \ge 0$ (left thicker) | 594 | 20.99 |
+| $AI < 0$ (right thicker) | 625 | 19.77 |
+
+**Direction.** The covariance is positive: participants whose left hemisphere is relatively thicker tend to name slightly more animals, about 1.2 more on average in the simple split above. The size of the covariance depends on the units of both variables ($Y$ is unitless and varies by only a few percent), so it cannot be judged on its own. The scatter shows the relationship is weak: the cloud is wide with no clear trend, and the few extreme negative $AI$ values have mostly average fluency (about 14 to 36 animals). Standardizing (correlation) and formal inference are left to Phase 4.
+
+**No causal claim.** This is an association in observational data. $AI$ compares hemispheres and does not say which one is thicker or thinner in absolute terms, and age and education, which affect both thickness and fluency, are not yet accounted for.
