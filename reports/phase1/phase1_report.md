@@ -67,19 +67,19 @@ ANIMALS is centered around 20 (roughly symmetric). The six thickness variables a
 
 ## 8. Plots (Task 8)
 
-![Distribution of ANIMALS](../../figures/animals_hist.png)
+![Distribution of ANIMALS](../../figures/phase1/animals_hist.png)
 
 *Figure 1. Distribution of semantic fluency (ANIMALS) — roughly bell-shaped, centered near 20.*
 
-![Distribution of LH superior temporal thickness](../../figures/lh_superiortemporal_hist.png)
+![Distribution of LH superior temporal thickness](../../figures/phase1/lh_superiortemporal_hist.png)
 
 *Figure 2. Distribution of left superior temporal cortical thickness (mm) — roughly symmetric, centered near 2.6mm.*
 
-![Group counts](../../figures/group_counts_bar.png)
+![Group counts](../../figures/phase1/group_counts_bar.png)
 
 *Figure 3. Number of participants per diagnostic group — clearly unbalanced (Normal ≫ MCI > Dementia).*
 
-![ANIMALS vs age](../../figures/animals_vs_age_scatter.png)
+![ANIMALS vs age](../../figures/phase1/animals_vs_age_scatter.png)
 
 *Figure 4. Semantic fluency vs. age — weak negative trend (r ≈ -0.21); age alone explains little variation.*
 
@@ -91,7 +91,7 @@ ANIMALS is centered around 20 (roughly symmetric). The six thickness variables a
 | MCI | 250 | 17.85 | 5.56 | 17.0 |
 | Dementia | 126 | 12.27 | 5.26 | 12.0 |
 
-![ANIMALS by group](../../figures/animals_by_group_boxplot.png)
+![ANIMALS by group](../../figures/phase1/animals_by_group_boxplot.png)
 
 *Figure 5. Semantic fluency by diagnostic group.*
 
@@ -99,7 +99,7 @@ Mean ANIMALS drops steadily across groups, consistent with worsening semantic fl
 
 ## 10. Joint Summary: ANIMALS and MRI (Task C.5)
 
-![ANIMALS vs LH superior temporal thickness](../../figures/animals_vs_lh_superiortemporal_scatter.png)
+![ANIMALS vs LH superior temporal thickness](../../figures/phase1/animals_vs_lh_superiortemporal_scatter.png)
 
 *Figure 6. Semantic fluency vs. left superior temporal thickness.*
 

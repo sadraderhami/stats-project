@@ -3,3 +3,4 @@ data/*
 !data/README.md
 .idea/
 notebooks/scratch.ipynb
+.DS_Store
