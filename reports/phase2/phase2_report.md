@@ -28,3 +28,31 @@ $AI > 0$ means the left hemisphere is thicker; $AI < 0$ means the right is thick
 In the 1230 participants, $A$ occurs 131 times, $B$ 632 times, and $D$ 213 times (out of 1219 participants with a valid `ANIMALS` score; 11 are missing). $AI$ has no missing values; its mean is $-0.002$ (SD $0.038$), so on average the three language regions are almost symmetric in thickness.
 
 The cutoff of 15 animals is a commonly used clinical threshold for impaired semantic fluency. <!-- TODO: add verified citation for the cutoff of 15 -->
+
+## 2. Marginal, Joint and Conditional Probabilities of $A$ and $B$ (Task 2, C.3)
+
+$A$ comes from UDS (diagnosis) and $B$ from MRI (asymmetry), so this table also links the two modalities (C.3).
+
+**Counts**
+
+| | $B$: right thicker | $B^c$: left thicker | Total |
+|---|---|---|---|
+| $A$: dementia | 77 | 54 | 131 |
+| $A^c$: no dementia | 555 | 544 | 1099 |
+| Total | 632 | 598 | 1230 |
+
+**Empirical probabilities** (each cell ÷ 1230)
+
+| | $B$ | $B^c$ | Marginal |
+|---|---|---|---|
+| $A$ | 0.063 | 0.044 | 0.107 |
+| $A^c$ | 0.451 | 0.442 | 0.893 |
+| Marginal | 0.514 | 0.486 | 1.000 |
+
+$\hat P(A) = 0.107$ and $\hat P(B) = 0.514$: about one in ten participants has dementia, and right-thicker asymmetry is almost as common as left-thicker. Both events occur together in $\hat P(A \cap B) = 0.063$ of participants.
+
+Conditioning on diagnosis changes the probability of $B$:
+
+$$\hat P(B \mid A) = \frac{77}{131} = 0.588, \qquad \hat P(B \mid A^c) = \frac{555}{1099} = 0.505$$
+
+Right-thicker asymmetry is about 8 percentage points more frequent among participants with dementia. This fits the hemispheric-shift idea, but a lower $AI$ can also come from more left-hemisphere atrophy rather than right-hemisphere compensation; $B$ cannot separate the two. The dementia group is small (131), so the difference is descriptive only and is tested formally in Phase 3.

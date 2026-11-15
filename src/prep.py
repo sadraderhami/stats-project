@@ -16,14 +16,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
-
-GROUP_LABELS = {1: "Normal", 3: "MCI", 4: "Dementia"}
-GROUP_ORDER = ["Normal", "MCI", "Dementia"]
-
-LANGUAGE_REGIONS = ["PARSOPERCULARIS", "PARSTRIANGULARIS", "SUPERIORTEMPORAL"]
-LH_COLS = [f"LH_{r}_AVGTH" for r in LANGUAGE_REGIONS]
-RH_COLS = [f"RH_{r}_AVGTH" for r in LANGUAGE_REGIONS]
+from src.config import DATA_DIR, GROUP_LABELS
 
 
 def load_raw(data_dir=DATA_DIR):

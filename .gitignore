@@ -4,3 +4,4 @@ data/*
 .idea/
 notebooks/scratch.ipynb
 .DS_Store
+__pycache__/
