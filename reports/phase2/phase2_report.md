@@ -56,3 +56,26 @@ Conditioning on diagnosis changes the probability of $B$:
 $$\hat P(B \mid A) = \frac{77}{131} = 0.588, \qquad \hat P(B \mid A^c) = \frac{555}{1099} = 0.505$$
 
 Right-thicker asymmetry is about 8 percentage points more frequent among participants with dementia. This fits the hemispheric-shift idea, but a lower $AI$ can also come from more left-hemisphere atrophy rather than right-hemisphere compensation; $B$ cannot separate the two. The dementia group is small (131), so the difference is descriptive only and is tested formally in Phase 3.
+
+## 3. Conditional Probabilities (Task 3, C.1)
+
+**Dementia given asymmetry quartile** (grouping built from MRI, C.1)
+
+| $AI$ quartile | $n$ | $\hat P(A \mid \text{quartile})$ |
+|---|---|---|
+| Q1 (lowest $AI$, right-thicker) | 308 | 0.149 |
+| Q2 | 307 | 0.098 |
+| Q3 | 307 | 0.065 |
+| Q4 (highest $AI$, left-thicker) | 308 | 0.114 |
+
+Compared with the overall $\hat P(A) = 0.107$, dementia is most frequent in the most right-thicker quartile and least frequent in Q3, but it rises again in the most left-thicker quartile. The pattern is U-shaped rather than monotone: dementia is more common at both extremes of asymmetry. Atrophy is rarely perfectly symmetric, so strong asymmetry in either direction may mark a damaged cortex, not only a right-hemisphere shift.
+
+**Low fluency given diagnostic group** (grouping built from UDS)
+
+| Group | $n$ (valid `ANIMALS`) | $\hat P(D \mid \text{group})$ |
+|---|---|---|
+| Normal | 843 | 0.063 |
+| MCI | 250 | 0.296 |
+| Dementia | 126 | 0.683 |
+
+$\hat P(D)$ rises more than tenfold from normal to dementia, so low fluency depends strongly on diagnosis in this sample. Both results are descriptive. Fluency tests are part of how impairment is judged clinically, so part of this dependence is built in.
