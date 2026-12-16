@@ -5,3 +5,4 @@ data/*
 notebooks/scratch.ipynb
 .DS_Store
 __pycache__/
+*.zip
